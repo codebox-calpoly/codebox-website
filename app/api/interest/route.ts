@@ -1,3 +1,4 @@
+import { submitToConvex } from "@/lib/submissions";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin, RESUME_BUCKET } from "@/lib/supabase";
 
@@ -84,6 +85,10 @@ export async function POST(request: Request) {
     if (resume.type && !ALLOWED_RESUME_TYPES.has(resume.type)) {
       return badRequest("Resume must be a PDF, DOC, or DOCX file.");
     }
+  }
+
+  if (process.env.CONVEX_SITE_URL) {
+    return submitToConvex({ kind: "interest", ...fields, interestAreas }, hasResume ? resume : undefined);
   }
 
   let supabase: ReturnType<typeof getSupabaseAdmin>;

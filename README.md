@@ -34,3 +34,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Shared board and calendar
+
+The backend lives in the [mobile repository](https://github.com/codebox-calpoly/codebox-mobile). Use the same Convex deployment for the two clients within each environment. All website variables are server-only. Copy `.env.example` to `.env.local` for local use.
+
+1. Deploy the mobile backend first. Run its internal `calendar:importArchive` once to copy the 12 historical events. Verify each board member's existing Convex Auth user ID and grant access with `calendar:setAccess`. Mobile invite codes alone do not grant publishing or application access.
+2. Set `CONVEX_URL` to the mobile deployment's client URL (.convex.cloud). Check the calendar, sign in at `/board` with an approved mobile account, and verify a test event on `/events`. Times are Pacific. Website sessions last up to one hour. With no URL the calendar displays the original archive and login is disabled.
+3. Set the same random `WEBSITE_INGEST_KEY` on Convex and the website. Set `CONVEX_SITE_URL` to the matching HTTP actions URL (.convex.site) when ready to switch both forms. Confirm an interest submission with a résumé and a bootcamp submission in mobile Settings. No dual writes. Clearing the site URL routes new forms back to Supabase, so keep its credentials during rollout.
+4. With the source Supabase and destination Convex variables in a private environment file, count rows and linked résumés first. Verify the printed hosts before copying personal data.
+
+```sh
+node --env-file=.env.local scripts/import-submissions.mjs
+node --env-file=.env.local scripts/import-submissions.mjs --apply
+```
+
+The import reads both tables by UUID, preserves submission times and copies associated files. Repeat after cutover to catch late submissions. Existing source IDs are skipped. Compare totals, verify sample downloads and retain the original data until reconciled. It does not delete source records or copy unattached storage objects.
+
+Run `npm test`, `npm run lint` and `npm run build` before shipping.
