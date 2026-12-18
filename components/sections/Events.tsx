@@ -1,5 +1,3 @@
-"use client";
-
 import { Clock, MapPin, Users } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord } from "@fortawesome/free-brands-svg-icons";
@@ -7,7 +5,8 @@ import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import { AnimatedSection } from "../ui/AnimatedSection";
 import { PillButton } from "../ui/PillButton";
 import { CTA } from "../CTA";
-import { events, type ClubEvent } from "@/data/data";
+import { campusDate, displayTime } from "@/lib/events";
+import type { ClubEvent } from "@/data/data";
 
 const DISCORD_INVITE_URL = "https://discord.gg/Hbj66Rcca";
 
@@ -77,7 +76,8 @@ function EventRow({ event, index }: { event: ClubEvent; index: number }) {
                     )}
                     <p className="mt-2 flex items-center gap-2 text-sm md:text-base text-accent font-medium md:justify-end">
                         <Clock className="w-4 h-4 shrink-0" />
-                        {event.time}
+                        {displayTime(event.start)}
+                        {event.end && ` – ${displayTime(event.end)}`}
                     </p>
                     {event.location && (
                         <p className="mt-2 flex items-center gap-2 text-sm md:text-base text-white/70 md:justify-end">
@@ -102,15 +102,10 @@ function EventRow({ event, index }: { event: ClubEvent; index: number }) {
     );
 }
 
-export function Events() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const sorted = [...events].sort(
-        (a, b) => parseDate(a.date).getTime() - parseDate(b.date).getTime()
-    );
-    const upcoming = sorted.filter((e) => parseDate(e.date) >= today);
-    const past = sorted.filter((e) => parseDate(e.date) < today).reverse();
+export function Events({ events }: { events: ClubEvent[] }) {
+    const today = campusDate();
+    const upcoming = events.filter(e => e.date >= today);
+    const past = events.filter(e => e.date < today).reverse();
 
     return (
         <div className="bg-background text-foreground">
@@ -136,7 +131,7 @@ export function Events() {
                         {upcoming.length > 0 ? (
                             upcoming.map((event, i) => (
                                 <EventRow
-                                    key={`${event.date}-${event.name}`}
+                                    key={`${event.date}-${event.start}-${event.name}`}
                                     event={event}
                                     index={i}
                                 />
@@ -175,7 +170,7 @@ export function Events() {
                             <div className="mt-12 md:mt-16 flex flex-col gap-10 md:gap-20 opacity-50">
                                 {past.map((event, i) => (
                                     <EventRow
-                                        key={`${event.date}-${event.name}`}
+                                        key={`${event.date}-${event.start}-${event.name}`}
                                         event={event}
                                         index={i}
                                     />

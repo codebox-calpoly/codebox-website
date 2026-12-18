@@ -1,3 +1,4 @@
+import { submitToConvex } from "@/lib/submissions";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
@@ -52,6 +53,10 @@ export async function POST(request: Request) {
     (fields.deployedUrl && !isHttpUrl(fields.deployedUrl))
   ) {
     return badRequest("Please enter valid links starting with https://.");
+  }
+
+  if (process.env.CONVEX_SITE_URL) {
+    return submitToConvex({ kind: "bootcamp", ...fields });
   }
 
   let supabase: ReturnType<typeof getSupabaseAdmin>;

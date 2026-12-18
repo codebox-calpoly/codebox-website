@@ -16,6 +16,7 @@ const links = [
     { label: "Events", href: "/events" },
     { label: "Join", href: "/join" },
     { label: "FAQs", href: "/#faqs" },
+    { label: "Board login", href: "/board" },
 ];
 
 const socialLinks: { icon: IconDefinition; label: string; href: string }[] = [

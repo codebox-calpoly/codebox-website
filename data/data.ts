@@ -48,13 +48,14 @@ export type ClubEvent = {
     /** ISO date, e.g. "2026-08-20" */
     date: string;
     name: string;
-    time: string;
+    start: string;
+    end?: string | null;
     presenters?: string[];
     tags?: EventTag[];
     /** External registration/RSVP page, e.g. a Luma link */
-    link?: string;
+    link?: string | null;
     /** On-campus location, e.g. "UU Plaza" or "181-0102" */
-    location?: string;
+    location?: string | null;
 };
 
 export type LeadershipMember = {
@@ -237,69 +238,74 @@ export const steps: Step[] = [
     },
 ];
 
-export const events: ClubEvent[] = [
+// Read-only archive for local development without a database.
+export const archivedEvents: ClubEvent[] = [
     {
         date: "2026-08-20",
         name: "CSSE Club Chat",
-        time: "3:30 PM – 5:00 PM",
+        start: "15:30",
+        end: "17:00",
         presenters: ["Rishi", "Isaac"],
     },
     {
         date: "2026-08-23",
         name: "CodeBox @ WOW Club Fair",
-        time: "10:00 AM",
+        start: "10:00",
     },
     {
         date: "2026-08-28",
         name: "CodeBox Interest Meeting #1",
-        time: "6:00 PM",
+        start: "18:00",
     },
     {
         date: "2026-08-31",
         name: "2025 Project Review",
-        time: "6:00 PM",
+        start: "18:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-01",
         name: "Speed Dating Social with the Center for Innovation & Entrepreneurship",
-        time: "6:00 PM",
+        start: "18:00",
         tags: ["Week of CodeBox", "Food Provided"],
     },
     {
         date: "2026-09-02",
         name: "LinkedIn Roast",
-        time: "6:00 PM",
+        start: "18:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-03",
         name: "CodeBox Trivia Night",
-        time: "6:00 PM",
+        start: "18:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-04",
         name: "Panda Express Trip",
-        time: "6:00 PM",
+        start: "18:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-05",
         name: "CodeBoxHacks Day 1",
-        time: "8:00 AM – 5:00 PM",
+        start: "08:00",
+        end: "17:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-06",
         name: "CodeBoxHacks Day 2",
-        time: "8:00 AM – 5:00 PM",
+        start: "08:00",
+        end: "17:00",
         tags: ["Week of CodeBox"],
     },
     {
         date: "2026-09-22",
         name: "PostHog x CodeBox",
-        time: "5:00 PM – 7:00 PM",
+        start: "17:00",
+        end: "19:00",
         presenters: ["Raquel Smith"],
         tags: ["Food Provided"],
         link: "https://luma.com/s8nqa9e3",
@@ -308,7 +314,8 @@ export const events: ClubEvent[] = [
     {
         date: "2026-09-24",
         name: "SpaceX x CodeBox (Recruiter & Engineer Mixer)",
-        time: "4:00 PM – 5:00 PM",
+        start: "16:00",
+        end: "17:00",
         location: "180-0101",
         tags: ["Members Only"],
         link: "https://forms.gle/tgYSMhyvoptnqqNn9",
