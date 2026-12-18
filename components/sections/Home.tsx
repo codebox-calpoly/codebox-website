@@ -125,6 +125,45 @@ function WhatIsCodeBox() {
     );
 }
 
+const alumniCompanies = [
+    { name: "Google", width: 120, height: 39 },
+    { name: "Apple", width: 38, height: 45 },
+    { name: "Amazon", width: 126, height: 38 },
+    { name: "Dell", width: 56, height: 56 },
+    { name: "Stripe", width: 96, height: 40 },
+    { name: "Docusign", width: 148, height: 30 },
+    { name: "Adobe", width: 118, height: 31 },
+    { name: "AMD", width: 108, height: 26 },
+    { name: "PayPal", width: 130, height: 32 },
+];
+
+function AlumniWall() {
+    return (
+        <section className="max-w-6xl mx-auto px-6 lg:px-8">
+            <AnimatedSection className="border-y border-white/15 py-12 sm:py-16">
+                <h2 className="text-center text-sm tracking-widest uppercase text-white/70">
+                    Our alumni work at:
+                </h2>
+                <ul className="mt-10 flex flex-wrap justify-center gap-y-8 sm:gap-y-12">
+                    {alumniCompanies.map(({ name, width, height }) => (
+                        <li
+                            key={name}
+                            className="flex basis-1/3 items-center justify-center md:basis-1/5">
+                            <Image
+                                src={`/alumni/${name.toLowerCase()}.svg`}
+                                alt={name}
+                                width={width}
+                                height={height}
+                                className="h-auto max-h-9 max-w-[80%] object-contain brightness-0 invert opacity-90 sm:max-h-14"
+                            />
+                        </li>
+                    ))}
+                </ul>
+            </AnimatedSection>
+        </section>
+    );
+}
+
 function WhatWeDo() {
     return (
         <section className="py-24">
@@ -397,6 +436,7 @@ export function Home() {
         <div className="bg-background text-foreground">
             <Hero />
             <WhatIsCodeBox />
+            <AlumniWall />
             <WhatWeDo />
             <RecentProjects />
             <GetInvolved />
