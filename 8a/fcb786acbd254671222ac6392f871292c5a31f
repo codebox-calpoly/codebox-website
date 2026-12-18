@@ -1,0 +1,37 @@
+components/sections/Home.tsx
+  s_ff00a13098b2e2::t_e194c2d3e4a914 128-166,439
+public/alumni/apple.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-6
+public/alumni/amd.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-8
+public/alumni/dell.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1
+public/alumni/docusign.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-51
+public/alumni/amazon.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-38
+public/alumni/paypal.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-16
+public/alumni/google.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-11
+public/alumni/adobe.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-8
+public/alumni/stripe.svg
+  s_ff00a13098b2e2::t_82fe4b7dd6dc7e 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8afcb786acbd254671222ac6392f871292c5a31f",
+  "prompts": {},
+  "sessions": {
+    "s_ff00a13098b2e2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28ab9-b9b3-7b90-9785-bb945da19b41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Evan Taylor <eltaylor1104@gmail.com>"
+    }
+  }
+}
